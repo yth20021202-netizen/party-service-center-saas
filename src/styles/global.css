@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式 */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 表格行 hover 效果 */
+.ant-table-tbody > tr:hover > td {
+  background: #fafafa !important;
+}
+
+/* 搜索区域样式 */
+.search-bar {
+  @apply bg-gray-50 p-4 rounded-lg mb-4;
+}
+
+/* 统计卡片 */
+.stat-card {
+  @apply bg-white rounded-lg p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow;
+}
