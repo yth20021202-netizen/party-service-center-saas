@@ -23,7 +23,12 @@ const LoginPage: React.FC = () => {
         localStorage.setItem('tenantId', String(user.tenantId));
       }
       setToken(token);
-      setUser(user);
+      setUser(user as any);
+      // Mock 模式下手动设置权限（真实环境由 /auth/info 返回）
+      const { setPermissions, setMenuTree } = useAuthStore.getState();
+      if ((user as any).roleCode === 'SUPER_ADMIN') {
+        setPermissions(['*']);
+      }
       message.success('登录成功');
       navigate('/');
     } catch {
