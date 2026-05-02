@@ -11,11 +11,16 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+    strictPort: false,
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
       },
+    },
+    watch: {
+      usePolling: true,
+      interval: 300,
     },
   },
 });
